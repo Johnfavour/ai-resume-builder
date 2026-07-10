@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/dialog"
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 
 export default function AddResume() {
 
@@ -26,14 +28,14 @@ export default function AddResume() {
         <Dialog open={openDialog}>
         <DialogContent>
             <DialogHeader>
-            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogTitle>Create New Resume</DialogTitle>
             <DialogDescription>
-                This action cannot be undone. This will permanently delete your account
-                and remove your data from our servers.
+                <p>Add a title for your new resume</p>
+                <Input className='mt-2'/>
             </DialogDescription>
-            <div>
+            <div className='flex justify-end gap-5'>
                 <Button variant='ghost'>Cancel</Button>
-                <Button variant='destructive'>Create</Button>
+                <Button>Create</Button>
             </div>
             </DialogHeader>
         </DialogContent>
