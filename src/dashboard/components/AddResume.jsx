@@ -5,41 +5,82 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
+  //   DialogTrigger,
+} from "@/components/ui/dialog";
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
+import { v4 as uuid4 } from "uuid";
+import { useUser } from "@clerk/clerk-react";
+import GlobalApi from "./../../../service/GlobalApi";
 
 export default function AddResume() {
+  const [openDialog, setOpenDialog] = useState(false);
+  const [resumeTitle, setResumeTitle] = useState();
+  const { user } = useUser();
+  const [loading, setLoading] = useState(false);
 
-    const [openDialog, setOpenDialog] = useState(false);
+  const onCreate = () => {
+    setLoading(true);
+    const uuid = uuid4();
+    const data = {
+      data: {
+        title: resumeTitle,
+        resumeid: uuid,
+        userEmail: user?.primaryEmailAddress?.emailAddress,
+        userName: user?.fullName,
+      },
+    };
+    GlobalApi.CreateNewResume(data)
+  .then((resp) => {
+    console.log(resp);
+    setLoading(false);
+  })
+  .catch((error) => {
+    console.log(error.response?.data);
+    console.log(error.response?.status);
+    setLoading(false);
+  });
+  };
 
   return (
     <div>
-        <div className="p-14 py-24 border item-center flex cursor-pointer border-dashed
+      <div
+        className="p-14 py-24 border item-center flex cursor-pointer border-dashed
         justify-center bg-secondary rounded-lg h-65 hover:scale-105 transition-all hover:shadow-md
-        " 
-        onClick={() => setOpenDialog(true)}>
-            <PlusSquare/>
-        </div>
+        "
+        onClick={() => setOpenDialog(true)}
+      >
+        <PlusSquare />
+      </div>
 
-        <Dialog open={openDialog}>
+      <Dialog open={openDialog}>
         <DialogContent>
-            <DialogHeader>
+          <DialogHeader>
             <DialogTitle>Create New Resume</DialogTitle>
             <DialogDescription>
-                <p>Add a title for your new resume</p>
-                <Input className='mt-2'/>
+              <p>Add a title for your new resume</p>
+              <Input
+                className="my-2"
+                placeholder="Ex.Full Stack resume"
+                onChange={(e) => setResumeTitle(e.target.value)}
+              />
             </DialogDescription>
-            <div className='flex justify-end gap-5'>
-                <Button variant='ghost'>Cancel</Button>
-                <Button>Create</Button>
+            <div className="flex justify-end gap-5">
+              <Button onClick={() => setOpenDialog(false)} variant="ghost">
+                Cancel
+              </Button>
+              <Button
+                disabled={!resumeTitle || loading}
+                onClick={() => onCreate()}
+              >
+                {loading ? <Loader2 className="animate-spin" /> : "Create"}
+              </Button>
             </div>
-            </DialogHeader>
+          </DialogHeader>
         </DialogContent>
-        </Dialog>
+      </Dialog>
     </div>
-  )
+  );
 }
