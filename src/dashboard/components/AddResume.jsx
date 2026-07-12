@@ -35,10 +35,10 @@ export default function AddResume() {
       },
     };
     GlobalApi.CreateNewResume(data)
-  .then((resp) => {
-    console.log(resp);
+  .then((resp) => { 
+    console.log(resp.data.data.documentId);
     setLoading(false);
-    navigation('/dashboard/resume/'+uuid+"/edit");
+    navigation('/dashboard/resume/'+resp.data.data.documentId+"/edit");
   })
   .catch((error) => {
     console.log(error.response?.data);
