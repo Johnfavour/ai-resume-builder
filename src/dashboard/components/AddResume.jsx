@@ -14,12 +14,14 @@ import { Input } from "@/components/ui/input";
 import { v4 as uuid4 } from "uuid";
 import { useUser } from "@clerk/clerk-react";
 import GlobalApi from "./../../../service/GlobalApi";
+import { useNavigate } from "react-router-dom";
 
 export default function AddResume() {
   const [openDialog, setOpenDialog] = useState(false);
   const [resumeTitle, setResumeTitle] = useState();
   const { user } = useUser();
   const [loading, setLoading] = useState(false);
+  const navigation=useNavigate()
 
   const onCreate = () => {
     setLoading(true);
@@ -36,6 +38,7 @@ export default function AddResume() {
   .then((resp) => {
     console.log(resp);
     setLoading(false);
+    navigation('/dashboard/resume/'+uuid+"/edit");
   })
   .catch((error) => {
     console.log(error.response?.data);
@@ -47,12 +50,12 @@ export default function AddResume() {
   return (
     <div>
       <div
-        className="p-14 py-24 border item-center flex cursor-pointer border-dashed
+        className="p-14 py-24 border item-center flex cursor-pointer border-dashed 
         justify-center bg-secondary rounded-lg h-65 hover:scale-105 transition-all hover:shadow-md
         "
         onClick={() => setOpenDialog(true)}
       >
-        <PlusSquare />
+        <PlusSquare className="mt-5" />
       </div>
 
       <Dialog open={openDialog}>
