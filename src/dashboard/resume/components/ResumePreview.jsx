@@ -3,6 +3,8 @@ import { useContext } from "react"
 import PersonalDetailPreview from "./preview/PersonalDetailPreview"
 import SummaryPreview from "./preview/SummaryPreview"
 import ExperiencePreview from "./preview/ExperiencePreview"
+import EducationalPreview from "./preview/EducationalPreview"
+import SkillsPreview from "./preview/SkillsPreview"
 
 
 export default function ResumePreview() {
@@ -22,8 +24,9 @@ export default function ResumePreview() {
       {/* Professional exp */}
         <ExperiencePreview resumeInfo={resumeInfo}/>
       {/* Education */}
-
+        <EducationalPreview resumeInfo={resumeInfo}/>
       {/* Skills */}
+      <SkillsPreview resumeInfo={resumeInfo}/>
     </div>
   )
 }
