@@ -1,8 +1,39 @@
+import {useState} from 'react'
+import PersonalDetail from './forms/PersonalDetail'
+import {Button} from '@/components/ui/button'
+import {ArrowRight, LayoutGrid, ArrowLeft} from 'lucide-react'
 
 export default function FormSection() {
+  const [activeFormIndex, setActiveFormIndex] =useState(2);
+
   return (
     <div>
-      FormSection
+      <div className='flex justify-between items-center'>
+        <Button variant="outline" 
+        size='sm' 
+        className='flex gap-2'><LayoutGrid/> Theme</Button>
+        <div className='flex gap-2 '>
+          {activeFormIndex>1
+          &&
+          <Button size='sm' className=' bg-purple-500'> <ArrowLeft/> </Button>
+          }
+        <Button className='flex gap-2 bg-purple-500' size='sm'
+          onClick={()=>setActiveFormIndex(activeFormIndex-1)}
+        >
+          Next <ArrowRight/>
+        </Button>
+        </div>
+      </div>
+      {/* Personal Detail */}
+        {activeFormIndex==1? <PersonalDetail/>:null}
+      {/* Summary */}
+
+      {/* Experience */}
+
+      {/* Educational Detail */}
+
+      {/* Skills */}
+
     </div>
   )
 }
