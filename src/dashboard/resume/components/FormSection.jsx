@@ -2,6 +2,7 @@ import {useState} from 'react'
 import PersonalDetail from './forms/PersonalDetail'
 import {Button} from '@/components/ui/button'
 import {ArrowRight, LayoutGrid, ArrowLeft} from 'lucide-react'
+import Summary from './forms/Summary';
 
 export default function FormSection() {
   const [activeFormIndex, setActiveFormIndex] =useState(1);
@@ -16,12 +17,14 @@ export default function FormSection() {
         <div className='flex gap-2 '>
           {activeFormIndex>1
           &&
-          <Button size='sm' className=' bg-purple-500'> <ArrowLeft/> </Button>
+          <Button size='sm' className='bg-purple-500'
+          onClick={() => setActiveFormIndex(activeFormIndex - 1)}
+          > <ArrowLeft/> </Button>
           }
         <Button 
           disabled={!enableNext}
           className='flex gap-2 bg-purple-500' size='sm'
-          onClick={()=>setActiveFormIndex(activeFormIndex-1)}
+          onClick={()=>setActiveFormIndex(activeFormIndex+1)}
         >
           Next <ArrowRight/>
         </Button>
@@ -30,8 +33,9 @@ export default function FormSection() {
       {/* Personal Detail */}
         {activeFormIndex==1? 
         <PersonalDetail enabledNext={(v)=>setEnableNext(v)}/>
-        :null}
-      {/* Summary */}
+        :activeFormIndex==2?
+          <Summary/>:null
+      }
 
       {/* Experience */}
 
