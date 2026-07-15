@@ -29,7 +29,7 @@ export default function AddResume() {
     const data = {
       data: {
         title: resumeTitle,
-        resumeid: uuid,
+        resumeId: uuid,
         userEmail: user?.primaryEmailAddress?.emailAddress,
         userName: user?.fullName,
       },
