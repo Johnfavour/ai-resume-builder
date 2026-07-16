@@ -51,13 +51,12 @@ export default function Summary({enabledNext}) {
 
     const parsed = JSON.parse(cleaned);
 
-    // ✅ Handle both array and object responses
     const list = Array.isArray(parsed)
-      ? parsed                          // already an array ✅
-      : parsed.summaries                // { summaries: [...] } shape
-      ?? parsed.data                    // { data: [...] } shape
-      ?? parsed.results                 // { results: [...] } shape
-      ?? Object.values(parsed);         // any other object → grab its values
+      ? parsed                          
+      : parsed.summaries                
+      ?? parsed.data                    
+      ?? parsed.results                 
+      ?? Object.values(parsed);         
 
     console.log(list);
     setAiGeneratedSummaryList(list);

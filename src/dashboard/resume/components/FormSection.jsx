@@ -3,6 +3,7 @@ import PersonalDetail from './forms/PersonalDetail'
 import {Button} from '@/components/ui/button'
 import {ArrowRight, LayoutGrid, ArrowLeft} from 'lucide-react'
 import Summary from './forms/Summary';
+import Experience from './forms/Experience';
 
 export default function FormSection() {
   const [activeFormIndex, setActiveFormIndex] =useState(1);
@@ -34,7 +35,10 @@ export default function FormSection() {
         {activeFormIndex==1? 
         <PersonalDetail enabledNext={(v)=>setEnableNext(v)}/>
         :activeFormIndex==2?
-          <Summary enabledNext={(v)=>setEnableNext(v)}/>:null
+          <Summary enabledNext={(v)=>setEnableNext(v)}/>
+          :activeFormIndex==3?
+          <Experience/>
+          :null
       }
 
       {/* Experience */}
