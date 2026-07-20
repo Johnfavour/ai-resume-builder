@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import RichTextEditor from "../RichTextEditor";
+import { ResumeInfoContext } from "@/context/ResumeInfoContext";
 
 const formField={
     title:'',
@@ -15,9 +16,35 @@ const formField={
 export default function Experience() {
     const [experienceList, setExperienceList] = useState([formField]);
 
-    const handleChange=(index, event)=>{
+    const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
 
+    const handleChange=(index, event)=>{
+        const newEntries = experienceList.slice();
+        const {name, value} = event.target;
+        newEntries[index] [name] = value;
+        setExperienceList(newEntries);
     }
+
+    const AddNewExperience=()=>{
+        setExperienceList([...experienceList, formField])
+    }
+
+    const RemoveExperience=()=>{
+        setExperienceList(experienceList=>experienceList.slice(0, -1))
+    }
+
+    const handleRichTextEditor=(e, name, index)=>{
+        const newEntries = experienceList.slice();
+        newEntries[index] [name] = e.target.value; 
+        setExperienceList(newEntries);
+    }
+
+    useEffect(()=>{
+        setResumeInfo({
+            ...resumeInfo,
+            experience: experienceList
+        })
+    },[experienceList])
 
   return (
     <div>
@@ -26,7 +53,7 @@ export default function Experience() {
         <p>Add your previous Job experiences</p>
         <div>
             {experienceList.map((item, index)=>(
-                <div>
+                <div key={index}>
                     <div className='grid grid-cols-2 gap-3 border p-3 my-5 rounded-lg'>
                         <div>
                             <label>Position Title</label>
@@ -53,16 +80,25 @@ export default function Experience() {
                             <Input type="date" name="endDate" onChange={(event)=>handleChange(index, event)}/>
                         </div>
                         <div className="col-span-2">
-                            <RichTextEditor/>
+                            <RichTextEditor
+                            index={index}
+                            onRichTextEditorChange={(event)=>handleRichTextEditor(event, 'workSummary', index)}
+                            />
                         </div>
                     </div>
                 </div>
             ))}
         </div>
         <div className="flex justify-between">
-            <Button variant="outline" className="bg-gray-50 text-purple-500 hover:bg-purple-600">
+            <div className="flex gap-2">
+                <Button variant="outline" onClick={AddNewExperience} className="bg-gray-50 text-purple-500 hover:bg-purple-600">
                 + Add More Experience
             </Button>
+            <Button variant="outline" onClick={RemoveExperience} className="bg-gray-50 text-purple-500 hover:bg-purple-600">
+                - Remove
+            </Button>
+            </div>
+            
             <Button className="bg-purple-500 text-white hover:bg-purple-600">
                 Save
             </Button>
