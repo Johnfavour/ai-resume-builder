@@ -3,6 +3,10 @@ import { Input } from "@/components/ui/input";
 import { useContext, useEffect, useState } from "react";
 import RichTextEditor from "../RichTextEditor";
 import { ResumeInfoContext } from "@/context/ResumeInfoContext";
+import { LoaderCircle } from "lucide-react";
+import GlobalApi from "../../../../../service/GlobalApi";
+import { toast } from "sonner";
+import { useParams } from "react-router-dom";
 
 const formField={
     title:'',
@@ -17,6 +21,9 @@ export default function Experience() {
     const [experienceList, setExperienceList] = useState([formField]);
 
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
+    const [loading, setLoading]= useState(false);
+    const params=useParams();
+    
 
     const handleChange=(index, event)=>{
         const newEntries = experienceList.slice();
@@ -45,6 +52,24 @@ export default function Experience() {
             experience: experienceList
         })
     },[experienceList])
+
+    const onSave=()=>{
+            // e.preventDefault();
+            setLoading(true)
+            const data={
+                data:{
+                    Experience:experienceList
+                }
+            }
+            GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
+                console.log(resp);
+                // enabledNext(true);
+                setLoading(false);
+                toast('Details Updated')
+            },(error)=>{
+                setLoading(false);
+            })
+        }
 
   return (
     <div>
@@ -99,8 +124,8 @@ export default function Experience() {
             </Button>
             </div>
             
-            <Button className="bg-purple-500 text-white hover:bg-purple-600">
-                Save
+            <Button disabled={loading} onClick={()=>onSave()} className="bg-purple-500 text-white hover:bg-purple-600">
+                {loading?<LoaderCircle className='animate-spin'/>: 'Save'}
             </Button>
         </div>
         </div>
