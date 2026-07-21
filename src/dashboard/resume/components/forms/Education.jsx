@@ -4,10 +4,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { ResumeInfoContext } from "@/context/ResumeInfoContext";
 import { LoaderCircle } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
+import { useParams } from "react-router-dom";
+import GlobalApi from "../../../../../service/GlobalApi";
+import { toast } from "sonner";
 
 export default function Education() {
     const [loading, setLoading]= useState(false);
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext);
+    const params=useParams();
     const [educationalList, setEducationalList] = useState([
         {
             universityName:'',
@@ -45,7 +49,21 @@ export default function Education() {
     }
 
     const onSave=()=>{
+        setLoading(true);
+        const data={
+            data:{
+                education:educationalList
+            }
+        }
 
+        GlobalApi.UpdateResumeDetail(params.resumeId,data).then(resp=>{
+            console.log(resp);
+            setLoading(false);
+            toast('Details Updated')
+        },(error)=>{
+            setLoading(false);
+            toast('Failed to update details. Please try again.')
+        })
     }
 
     useEffect(()=>{
