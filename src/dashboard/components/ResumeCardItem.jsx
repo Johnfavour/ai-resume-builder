@@ -1,14 +1,17 @@
-import { Notebook } from "lucide-react";
+// import { Notebook } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function ResumeCardItem({resume}) {
   return (
     <Link to={'/dashboard/resume/'+resume.documentId+"/edit"}>
-      <div className="p-14 bg-secondary flex items-center justify-center shadow-primary
-      h-65 border border-primary rounded-lg hover:scale-105 transition-all hover:shadow-md">
-        <Notebook/>
+      <div className="p-14 bg-gradient-to-b from-pink-100 via-purple-200 to-blue-200 bg-secondary flex items-center justify-center shadow-primary
+      h-65 border border-purple-500 rounded-lg hover:scale-105 transition-all hover:shadow-md"
+      style={{borderColor:resume?.themeColor}}
+      >
+        {/* <Notebook/> */}
+        <img src="/cv.png" width={80} height={80}/>
       </div>
-      <h2 className="text-center my-1">{resume.title}</h2>
+      <h2 className="text-center my-1 group-hover:scale-105">{resume.title}</h2>
     </Link>
   )
 }

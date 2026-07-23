@@ -3,16 +3,24 @@ import {useEffect, useState} from 'react'
 import FormSection from '../../components/FormSection';
 import ResumePreview from '../../components/ResumePreview';
 import { ResumeInfoContext } from '@/context/ResumeInfoContext';
-import dummy from '@/data/dummy';
-
+// import dummy from '@/data/dummy';
+import GlobalApi from './../../../../../service/GlobalApi'
 export default function EditResume() {
-    const params=useParams();
+    const { resumeId }= useParams();
     const [resumeInfo, setResumeInfo] = useState();
 
-    useEffect(()=> {
-        setResumeInfo(dummy);
-    }, [])
 
+    const GetResumeInfo=()=>{
+        GlobalApi.GetResumeById(resumeId).then(resp=>{
+            console.log(resp.data.data);
+            setResumeInfo(resp.data.data)
+        })
+    }
+
+    useEffect(()=> {
+        GetResumeInfo();
+    }, [])
+    
 
   return (
     <ResumeInfoContext.Provider value={{resumeInfo, setResumeInfo}}>
