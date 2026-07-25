@@ -25,7 +25,7 @@ export default function FormSection() {
           > <ArrowLeft/> </Button>
           }
         <Button 
-          disabled={!enableNext}
+          // disabled={!enableNext}
           className='flex gap-2 bg-purple-500' size='sm'
           onClick={()=>setActiveFormIndex(activeFormIndex+1)}
         >

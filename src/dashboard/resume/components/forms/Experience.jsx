@@ -18,7 +18,7 @@ const formField={
     workSummary:''
 }
 export default function Experience() {
-    const [experienceList, setExperienceList] = useState([formField]);
+    const [experienceList, setExperienceList] = useState([{...formField}]);
 
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
     const [loading, setLoading]= useState(false);
@@ -26,14 +26,16 @@ export default function Experience() {
     
 
     const handleChange=(index, event)=>{
-        const newEntries = experienceList.slice();
         const {name, value} = event.target;
-        newEntries[index] [name] = value;
+        const newEntries = experienceList.map((item, i)=> 
+            i === index ? {...item, [name]: value}: item
+    );
+        // newEntries[index] [name] = value;
         setExperienceList(newEntries);
     }
 
     const AddNewExperience=()=>{
-        setExperienceList([...experienceList, formField])
+        setExperienceList([...experienceList, {...formField}])
     }
 
     const RemoveExperience=()=>{
@@ -41,8 +43,9 @@ export default function Experience() {
     }
 
     const handleRichTextEditor=(e, name, index)=>{
-        const newEntries = experienceList.slice();
-        newEntries[index] [name] = e.target.value; 
+        const newEntries = experienceList.map((item, i)=> 
+            i === index ? {...item, [name]: e.target.value}: item
+    ); 
         setExperienceList(newEntries);
     }
 
@@ -58,7 +61,7 @@ export default function Experience() {
             setLoading(true)
             const data={
                 data:{
-                    Experience:experienceList
+                    experience:experienceList
                 }
             }
             GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
@@ -67,6 +70,7 @@ export default function Experience() {
                 setLoading(false);
                 toast('Details Updated')
             },(error)=>{
+                console.error(error?.response?.data);
                 setLoading(false);
             })
         }

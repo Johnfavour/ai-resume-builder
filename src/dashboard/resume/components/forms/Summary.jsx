@@ -11,11 +11,18 @@ import { toast } from "sonner";
 const prompt="Job Title: {jobTitle}, Depends on job title give me a summaryfor my resume within 3-4 lines in JSON format with field experience level and Summary with Experience level for Fresher, Mid-Level and Experienced"
 export default function Summary({enabledNext}) {
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext);
-    const [summary, setSummary]= useState();
+    const [summary, setSummary]= useState('');
     const [loading, setLoading]= useState(false);
     const params =useParams();
     const [aiGeneratedSummaryList, setAiGeneratedSummaryList]= useState();
+    const [selectedIndex, setSelectedIndex] = useState(null);
 
+    useEffect(() => {
+        if (resumeInfo?.summary) {
+            setSummary(resumeInfo.summary);
+        }
+    }, [resumeInfo?.resumeId ?? resumeInfo?.id]);
+    
     useEffect(()=>{
         summary&&setResumeInfo({
             ...resumeInfo,
@@ -60,6 +67,7 @@ export default function Summary({enabledNext}) {
 
     console.log(list);
     setAiGeneratedSummaryList(list);
+    setSelectedIndex(null);
 
   } catch (e) {
     console.error(e);
@@ -69,23 +77,28 @@ export default function Summary({enabledNext}) {
   }
 };
 
-    const onSave=(e)=>{
-        e.preventDefault();
-            setLoading(true)
-            const data={
-                data:{
-                    summary:summary
-                }
-            }
-            GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
-                console.log(resp);
-                enabledNext(true);
-                setLoading(false);
-                toast('Details Updated')
-            },(error)=>{
-            setLoading(false);
-        })
+  const handleSelectSuggestion = (item, index) => {
+    setSummary(item.summary);
+    setSelectedIndex(index);
+  };
+
+  const onSave=(e)=>{
+    e.preventDefault();
+      setLoading(true)
+    const data={
+      data:{
+      summary:summary
+      }
     }
+  GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
+    console.log(resp);
+    enabledNext(true);
+    setLoading(false);
+    toast('Details Updated')
+  },(error)=>{
+    setLoading(false);
+    })
+  }
 
   return (
     <div>
@@ -105,7 +118,7 @@ export default function Summary({enabledNext}) {
              <Brain className='h-4 w-4'/> Generate from AI
             </Button>
           </div>
-          <Textarea className='mt-5' required
+          <Textarea className='mt-5' required value={summary}
           onChange={(e)=>setSummary(e.target.value)}
           />
           <div className='mt-3 flex justify-end'>
@@ -118,7 +131,7 @@ export default function Summary({enabledNext}) {
         </form>
         </div>
 
-        {aiGeneratedSummaryList&&
+        {/* {aiGeneratedSummaryList&&
             <div >
                 <h2 className='font-bold text-lg'>Suggestions</h2>
                 {aiGeneratedSummaryList?.map((item, index)=>(
@@ -128,8 +141,34 @@ export default function Summary({enabledNext}) {
                     </div>
                 ))}
             </div>
-        }
+        } */}
 
+        {aiGeneratedSummaryList && (
+        <div className='mt-5'>
+          <h2 className='font-bold text-lg mb-3'>Suggestions</h2>
+          {aiGeneratedSummaryList.map((item, index) => (
+            <div
+              key={index}
+              onClick={() => handleSelectSuggestion(item, index)}
+              className={`p-4 shadow rounded-lg border-t-4 mt-3 cursor-pointer transition-all
+                ${selectedIndex === index
+                  ? 'border-purple-600 bg-purple-50'        
+                  : 'border-purple-300 bg-white hover:bg-purple-50 hover:border-purple-500'
+                }`}
+            >
+              <div className='flex justify-between items-center mb-1'>
+                <h2 className='font-bold text-sm text-purple-700'>
+                  {item?.experienceLevel}
+                </h2>
+                {selectedIndex === index && (
+                  <span className='text-xs text-purple-600 font-medium'>✓ Selected</span>
+                )}
+              </div>
+              <p className='text-sm text-gray-600'>{item?.summary}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

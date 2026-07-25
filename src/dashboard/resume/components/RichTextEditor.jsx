@@ -6,7 +6,7 @@ import {BtnBold, BtnBulletList, BtnItalic, BtnLink, BtnNumberedList, BtnStrikeTh
 import { toast } from 'sonner';
 import { generateAIContent } from '../../../../service/AIModel';
 
- const PROMPT= "position title: {positionTitle}, Depends on position title give me 5-7 bullet points for my experience in resume, give me the result in HTML format"
+ const PROMPT= "position title: {positionTitle}, Depends on position title give me 5-7 bullet points for my experience in resume. Return ONLY the raw HTML <ul><li>...</li></ul> with no explanation, no markdown fences, no preamble text before or after."
 
 export default function RichTextEditor({onRichTextEditorChange, index}) {
     const [value, setValue] = useState();
@@ -23,8 +23,13 @@ export default function RichTextEditor({onRichTextEditorChange, index}) {
         try {
             const prompt = PROMPT.replace('{positionTitle}', resumeInfo.experience[index].title);
             const result = await generateAIContent(prompt);
-            console.log(result);
-            setValue(result.replace('[', '').replace(']', ''));
+            const cleaned = result
+            .replace(/^[\s\S]*?```html\s*/i, '')   // remove everything before and including ```html
+            .replace(/```[\s\S]*$/i, '')            // remove closing ``` and anything after
+            .trim();
+
+        setValue(cleaned);
+        onRichTextEditorChange({ target: { value: cleaned } });
         } catch (e) {
             console.error(e);
             toast.error('Failed to generate. Try again.');
