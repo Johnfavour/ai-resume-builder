@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ResumeInfoContext } from "@/context/ResumeInfoContext";
 import { Brain, LoaderCircle } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect,useRef, useState } from "react";
 import GlobalApi from './../../../../../service/GlobalApi'
 import {generateAIContent} from './../../../../../service/AIModel'
 import {useParams} from 'react-router-dom'
@@ -17,11 +17,15 @@ export default function Summary({enabledNext}) {
     const [aiGeneratedSummaryList, setAiGeneratedSummaryList]= useState();
     const [selectedIndex, setSelectedIndex] = useState(null);
 
-    useEffect(() => {
-        if (resumeInfo?.summary) {
-            setSummary(resumeInfo.summary);
-        }
-    }, [resumeInfo?.resumeId ?? resumeInfo?.id]);
+    const hasLoadedSummary = useRef(false);
+
+useEffect(() => {
+    const id = resumeInfo?.resumeId ?? resumeInfo?.id;
+    if (id && !hasLoadedSummary.current && resumeInfo?.summary) {
+        setSummary(resumeInfo.summary);
+        hasLoadedSummary.current = true;
+    }
+}, [resumeInfo]);
     
     useEffect(()=>{
         summary&&setResumeInfo({
