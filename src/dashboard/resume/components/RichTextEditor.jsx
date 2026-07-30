@@ -1,18 +1,25 @@
 import { Button } from '@/components/ui/button';
 import { ResumeInfoContext } from '@/context/ResumeInfoContext';
 import { Brain, LoaderCircle } from 'lucide-react';
-import { useContext, useState } from 'react';
+import { useContext, useState , useRef, useEffect} from 'react';
 import {BtnBold, BtnBulletList, BtnItalic, BtnLink, BtnNumberedList, BtnStrikeThrough, BtnUnderline, Editor, EditorProvider, Separator, Toolbar} from 'react-simple-wysiwyg'
 import { toast } from 'sonner';
 import { generateAIContent } from '../../../../service/AIModel';
 
  const PROMPT= "position title: {positionTitle}, Depends on position title give me 5-7 bullet points for my experience in resume. Return ONLY the raw HTML <ul><li>...</li></ul> with no explanation, no markdown fences, no preamble text before or after."
 
-export default function RichTextEditor({onRichTextEditorChange, index}) {
-    const [value, setValue] = useState();
+export default function RichTextEditor({onRichTextEditorChange, index, defaultValue}) {
+    const [value, setValue] = useState(defaultValue ?? '');
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
     const [loading, setLoading]= useState(false);
+    const hasLoadedValue = useRef(false);
 
+    useEffect(() => {
+        if (defaultValue && !hasLoadedValue.current) {
+            setValue(defaultValue);
+            hasLoadedValue.current = true;
+        }
+    }, [defaultValue]);
 
     const GenerateSummaryFromAI= async()=>{
         if(!resumeInfo.experience[index].title){
@@ -24,8 +31,8 @@ export default function RichTextEditor({onRichTextEditorChange, index}) {
             const prompt = PROMPT.replace('{positionTitle}', resumeInfo.experience[index].title);
             const result = await generateAIContent(prompt);
             const cleaned = result
-            .replace(/^[\s\S]*?```html\s*/i, '')   // remove everything before and including ```html
-            .replace(/```[\s\S]*$/i, '')            // remove closing ``` and anything after
+            .replace(/^[\s\S]*?```html\s*/i, '')   
+            .replace(/```[\s\S]*$/i, '')            
             .trim();
 
         setValue(cleaned);

@@ -8,13 +8,14 @@ import SkillsPreview from "./preview/SkillsPreview"
 
 
 export default function ResumePreview() {
-
+    
     const{resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
+    const themeColor = resumeInfo?.themeColor || '#ff6340';
 
   return (
     <div className='shadow-lg h-full p-14 border-t-[20px]'
     style={{
-        borderColor:resumeInfo?.themeColor
+        borderColor:themeColor
     }}
     >
       {/* Personal Detail */}

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useRef, useEffect, useState } from "react";
 import RichTextEditor from "../RichTextEditor";
 import { ResumeInfoContext } from "@/context/ResumeInfoContext";
 import { LoaderCircle } from "lucide-react";
@@ -23,6 +23,22 @@ export default function Experience() {
     const {resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
     const [loading, setLoading]= useState(false);
     const params=useParams();
+
+    const hasLoadedExperience = useRef(false);
+    const loadedForId = useRef(null);
+
+    useEffect(() => {
+        const id = resumeInfo?.resumeId ?? resumeInfo?.id;
+        if (id && loadedForId.current !== id && resumeInfo?.experience?.length > 0) {
+            setExperienceList(resumeInfo.experience);
+            loadedForId.current = id;
+            hasLoadedExperience.current = true;
+        }
+    }, [resumeInfo]);
+
+    // useEffect(()=>{
+    //     resumeInfo&&setExperienceList(resumeInfo?.experience)
+    // },[resumeInfo])
     
 
     const handleChange=(index, event)=>{
@@ -56,24 +72,43 @@ export default function Experience() {
         })
     },[experienceList])
 
-    const onSave=()=>{
-            // e.preventDefault();
-            setLoading(true)
-            const data={
-                data:{
-                    experience:experienceList
-                }
-            }
-            GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
-                console.log(resp);
-                // enabledNext(true);
-                setLoading(false);
-                toast('Details Updated')
-            },(error)=>{
-                console.error(error?.response?.data);
-                setLoading(false);
-            })
+    // const onSave=()=>{
+    //     // e.preventDefault();
+    //     setLoading(true)
+    //         const data={
+    //             data:{
+    //                 experience:experienceList
+    //             }
+    //         }
+    //         GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(resp => {
+    //             console.log(resp);
+    //             // enabledNext(true);
+    //             setLoading(false);
+    //             toast('Details Updated')
+    //         },(error)=>{
+    //             console.error(error?.response?.data);
+    //             setLoading(false);
+    //         })
+    //  }
+
+    const onSave = () => {
+    setLoading(true);
+    const data = {
+        data: {
+            experience: experienceList.map(({ id, ...rest }) => rest)
         }
+    };
+    GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(
+        (resp) => {
+            setLoading(false);
+            toast('Details Updated');
+        },
+        (error) => {
+            console.error(error?.response?.data);
+            setLoading(false);
+        }
+    );
+};
 
   return (
     <div>
@@ -86,31 +121,32 @@ export default function Experience() {
                     <div className='grid grid-cols-2 gap-3 border p-3 my-5 rounded-lg'>
                         <div>
                             <label>Position Title</label>
-                            <Input name="title" onChange={(event)=>handleChange(index, event)}/>
+                            <Input name="title" defaultValue={item.title} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                          <div>
                             <label>Company Name</label>
-                            <Input name="companyName" onChange={(event)=>handleChange(index, event)}/>
+                            <Input name="companyName" value={item.companyName} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                          <div>
                             <label>City</label>
-                            <Input name="city" onChange={(event)=>handleChange(index, event)}/>
+                            <Input name="city" value={item.city} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                          <div>
                             <label>State</label>
-                            <Input name="state" onChange={(event)=>handleChange(index, event)}/>
+                            <Input name="state" value={item.state} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                          <div>
                             <label>Start Date</label>
-                            <Input type="date" name="startDate" onChange={(event)=>handleChange(index, event)}/>
+                            <Input type="date" name="startDate" value={item.startDate} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                         <div>
                             <label>End Date</label>
-                            <Input type="date" name="endDate" onChange={(event)=>handleChange(index, event)}/>
+                            <Input type="date" name="endDate" value={item.endDate} onChange={(event)=>handleChange(index, event)}/>
                         </div>
                         <div className="col-span-2">
                             <RichTextEditor
                             index={index}
+                            defaultValue={item.workSummary}
                             onRichTextEditorChange={(event)=>handleRichTextEditor(event, 'workSummary', index)}
                             />
                         </div>

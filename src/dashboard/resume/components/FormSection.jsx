@@ -46,13 +46,6 @@ export default function FormSection() {
           <Skills/> 
         :null
       }
-
-      {/* Experience */}
-
-      {/* Educational Detail */}
-
-      {/* Skills */}
-
     </div>
   )
 }

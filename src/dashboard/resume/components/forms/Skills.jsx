@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect, useContext} from "react";
+import { useState, useEffect, useContext, useRef} from "react";
 import { LoaderCircle } from "lucide-react";
 import { Rating } from '@smastrom/react-rating'
 import '@smastrom/react-rating/style.css'
@@ -17,6 +17,18 @@ export default function Skills() {
     name:'',
     rating:0
   }]);
+
+  const hasLoadedSkills = useRef(false);
+  const loadedForId = useRef(null);
+
+  useEffect(() => {
+      const id = resumeInfo?.resumeId ?? resumeInfo?.id;
+      if (id && loadedForId.current !== id && resumeInfo?.skills?.length > 0) {
+          setSkillsList(resumeInfo.skills);
+          loadedForId.current = id;
+          hasLoadedSkills.current = true;
+      }
+  }, [resumeInfo]);
 
   const handleChange=(index, name, value)=>{
     const newEntries = skillsList.slice();
@@ -39,7 +51,7 @@ export default function Skills() {
     setLoading(true);
     const data={
       data:{
-        skills:skillsList
+        skills: skillsList.map(({ id, ...rest }) => rest)
       }
     }
     GlobalApi.UpdateResumeDetail(resumeId, data)
@@ -48,6 +60,7 @@ export default function Skills() {
       setLoading(false);
       toast('Details Updated')
     },(error)=>{
+      console.error(error?.response?.data);
       setLoading(false);
       toast('Server Error, Try again')
     })
@@ -69,7 +82,7 @@ export default function Skills() {
           <div className='flex justify-between border rounded-lg p-3 mb-2'>
             <div>
               <label className='text-xs'>Name</label>
-              <Input onChange={(e)=>handleChange(index,'name', e.target.value)}/>
+              <Input value={item.name} onChange={(e)=>handleChange(index,'name', e.target.value)}/>
             </div>
             <Rating style={{maxWidth:120}} value={item.rating} onChange={(v)=>handleChange(index,'rating',v)} />
           </div>
