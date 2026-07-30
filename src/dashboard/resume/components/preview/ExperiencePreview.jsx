@@ -25,7 +25,7 @@ export default function ExperiencePreview({resumeInfo}) {
           {/* <p className='text-xs my-2'>
             {experience.workSummary}
           </p> */}
-          <div dangerouslySetInnerHTML={{__html:experience?.workSummary}}/>
+          <div className="text-xs rich-text-content" dangerouslySetInnerHTML={{__html:experience?.workSummary}}/>
         </div>
       ))}
     </div>

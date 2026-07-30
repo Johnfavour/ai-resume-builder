@@ -1,11 +1,12 @@
 import {useState} from 'react'
 import PersonalDetail from './forms/PersonalDetail'
 import {Button} from '@/components/ui/button'
-import {ArrowRight, LayoutGrid, ArrowLeft} from 'lucide-react'
+import {ArrowRight, LayoutGrid, ArrowLeft, Home} from 'lucide-react'
 import Summary from './forms/Summary';
 import Experience from './forms/Experience';
 import Education from './forms/Education';
 import Skills from './forms/Skills';
+import { Link } from 'react-router-dom';
 
 export default function FormSection() {
   const [activeFormIndex, setActiveFormIndex] =useState(1);
@@ -14,9 +15,14 @@ export default function FormSection() {
   return (
     <div>
       <div className='flex justify-between items-center'>
-        <Button variant="outline" 
-        size='sm' 
-        className='flex gap-2'><LayoutGrid/> Theme</Button>
+        <div className="flex gap-5">
+          <Link to={"/dashboard"}>
+          <Button className="bg-purple-500"><Home/></Button>
+          </Link>
+          <Button variant="outline" 
+          size='sm' 
+          className='flex gap-2'><LayoutGrid/> Theme</Button>
+        </div>
         <div className='flex gap-2 '>
           {activeFormIndex>1
           &&

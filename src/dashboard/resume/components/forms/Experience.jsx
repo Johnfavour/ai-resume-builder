@@ -143,7 +143,7 @@ export default function Experience() {
                             <label>End Date</label>
                             <Input type="date" name="endDate" value={item.endDate} onChange={(event)=>handleChange(index, event)}/>
                         </div>
-                        <div className="col-span-2">
+                        <div className="col-span-2 text-sm">
                             <RichTextEditor
                             index={index}
                             defaultValue={item.workSummary}
