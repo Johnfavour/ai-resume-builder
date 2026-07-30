@@ -2,11 +2,12 @@
 import { Link } from "react-router-dom";
 
 export default function ResumeCardItem({resume}) {
+  const themeColor = '#ff6340';
   return (
     <Link to={'/dashboard/resume/'+resume.documentId+"/edit"}>
-      <div className="p-14 bg-gradient-to-b from-pink-100 via-purple-200 to-blue-200 bg-secondary flex items-center justify-center shadow-primary
-      h-65 border border-purple-500 rounded-lg hover:scale-105 transition-all hover:shadow-md"
-      style={{borderColor:resume?.themeColor}}
+      <div className="p-14 bg-linear-to-b from-pink-100 via-purple-200 to-blue-200 bg-secondary flex items-center justify-center shadow-primary
+      h-65 border border-purple-500 rounded-lg border-t-[8px] hover:scale-105 transition-all hover:shadow-md"
+      style={{borderColor:themeColor}}
       >
         {/* <Notebook/> */}
         <img src="/cv.png" width={80} height={80}/>
