@@ -25,7 +25,7 @@ import { useState } from "react";
 import GlobalApi from "../../../service/GlobalApi";
 import { toast } from "sonner";
 export default function ResumeCardItem({resume, refreshData}) {
-  const themeColor = '#ff6340';
+  const themeColor = resume?.themeColor || '#ff6340';
   const navigation=useNavigate();
   const [openAlert, setOpenAlert]=useState(false);
   const [loading, setLoading]= useState(false);
