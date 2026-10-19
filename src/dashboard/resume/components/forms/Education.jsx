@@ -122,18 +122,36 @@ export default function Education() {
                 </div>
             ))}
         </div>
-        <div className="flex justify-between">
-            <div className="flex gap-2">
-                <Button variant="outline" onClick={AddNewEducation} className="bg-gray-50 text-purple-500 hover:bg-purple-600">
-                    + Add More Education
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-2">
+                <Button
+                variant="outline"
+                onClick={AddNewEducation}
+                className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
+                >
+                + Add More Education
                 </Button>
-                <Button variant="outline" onClick={RemoveEducation} className="bg-gray-50 text-purple-500 hover:bg-purple-600">
-                    - Remove
+
+                <Button
+                variant="outline"
+                onClick={RemoveEducation}
+                disabled={educationalList.length === 0}
+                className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
+                >
+                - Remove
                 </Button>
             </div>
-                                
-            <Button disabled={loading} onClick={()=>onSave()} className="bg-purple-500 text-white hover:bg-purple-600">
-                {loading?<LoaderCircle className='animate-spin'/>: 'Save'}
+
+            <Button
+                disabled={loading}
+                onClick={onSave}
+                className="w-full bg-purple-500 text-white hover:bg-purple-600 sm:w-auto sm:shrink-0"
+            >
+                {loading ? (
+                <LoaderCircle className="h-4 w-4 animate-spin" />
+                ) : (
+                "Save"
+                )}
             </Button>
         </div>
     </div>

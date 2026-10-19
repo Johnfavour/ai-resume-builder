@@ -155,37 +155,37 @@ export default function Experience() {
             ))}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
-            <Button
-            variant="outline"
-            onClick={AddNewExperience}
-            className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
-            >
-            + Add More Experience
-            </Button>
+            <div className="flex flex-wrap gap-2">
+                <Button
+                variant="outline"
+                onClick={AddNewExperience}
+                className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
+                >
+                + Add More Experience
+                </Button>
 
-            <Button
-            variant="outline"
-            onClick={RemoveExperience}
-            disabled={experienceList.length === 0}
-            className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
-            >
-            - Remove
-            </Button>
-        </div>
+                <Button
+                variant="outline"
+                onClick={RemoveExperience}
+                disabled={experienceList.length === 0}
+                className="bg-gray-50 text-purple-500 hover:bg-purple-600 hover:text-white"
+                >
+                - Remove
+                </Button>
+            </div>
 
-        <Button
-            disabled={loading}
-            onClick={onSave}
-            className="w-full bg-purple-500 text-white hover:bg-purple-600 sm:w-auto sm:shrink-0"
-        >
-            {loading ? (
-            <LoaderCircle className="h-4 w-4 animate-spin" />
-            ) : (
-            "Save"
-            )}
-        </Button>
-        </div>
+                <Button
+                    disabled={loading}
+                    onClick={onSave}
+                    className="w-full bg-purple-500 text-white hover:bg-purple-600 sm:w-auto sm:shrink-0"
+                >
+                    {loading ? (
+                    <LoaderCircle className="h-4 w-4 animate-spin" />
+                    ) : (
+                    "Save"
+                    )}
+                </Button>
+            </div>
         </div>
     </div>
   )
