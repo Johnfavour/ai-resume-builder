@@ -1,33 +1,71 @@
-import { ResumeInfoContext } from "@/context/ResumeInfoContext"
-import { useContext } from "react"
-import PersonalDetailPreview from "./preview/PersonalDetailPreview"
-import SummaryPreview from "./preview/SummaryPreview"
-import ExperiencePreview from "./preview/ExperiencePreview"
-import EducationalPreview from "./preview/EducationalPreview"
-import SkillsPreview from "./preview/SkillsPreview"
+import { ResumeInfoContext } from "@/context/ResumeInfoContext";
+import { useContext } from "react";
 
+import PersonalDetailPreview from "./preview/PersonalDetailPreview";
+import SummaryPreview from "./preview/SummaryPreview";
+import ExperiencePreview from "./preview/ExperiencePreview";
+import EducationalPreview from "./preview/EducationalPreview";
+import SkillsPreview from "./preview/SkillsPreview";
 
 export default function ResumePreview() {
-    
-    const{resumeInfo, setResumeInfo} = useContext(ResumeInfoContext)
-    const themeColor = resumeInfo?.themeColor || '#ff6340';
+  const { resumeInfo } = useContext(ResumeInfoContext);
+
+  const themeColor = resumeInfo?.themeColor || "#ff6340";
+
+  const hasPersonalDetails =
+    resumeInfo?.firstName?.trim() ||
+    resumeInfo?.lastName?.trim() ||
+    resumeInfo?.jobTitle?.trim() ||
+    resumeInfo?.address?.trim() ||
+    resumeInfo?.phone?.trim() ||
+    resumeInfo?.email?.trim();
+
+  const hasSummary = resumeInfo?.summary?.trim();
+
+  const hasExperience =
+    resumeInfo?.experience?.length > 0;
+
+  const hasEducation =
+    resumeInfo?.education?.length > 0;
+
+  const hasSkills =
+    resumeInfo?.skills?.length > 0;
+
+  const hasContent =
+    hasPersonalDetails ||
+    hasSummary ||
+    hasExperience ||
+    hasEducation ||
+    hasSkills;
 
   return (
-    <div className='shadow-lg h-full p-7 border-t-'
-    style={{
-        borderColor:themeColor
-    }}
+    <div
+      className="h-full border-t-4 p-7 shadow-lg"
+      style={{ borderColor: themeColor }}
     >
-      {/* Personal Detail */}
-        <PersonalDetailPreview resumeInfo={resumeInfo}/>
-      {/* Summary */}
-        <SummaryPreview resumeInfo={resumeInfo}/>
-      {/* Professional exp */}
-        <ExperiencePreview resumeInfo={resumeInfo}/>
-      {/* Education */}
-        <EducationalPreview resumeInfo={resumeInfo}/>
-      {/* Skills */}
-      <SkillsPreview resumeInfo={resumeInfo}/>
+      {hasContent && (
+        <>
+          {hasPersonalDetails && (
+            <PersonalDetailPreview resumeInfo={resumeInfo} />
+          )}
+
+          {hasSummary && (
+            <SummaryPreview resumeInfo={resumeInfo} />
+          )}
+
+          {hasExperience && (
+            <ExperiencePreview resumeInfo={resumeInfo} />
+          )}
+
+          {hasEducation && (
+            <EducationalPreview resumeInfo={resumeInfo} />
+          )}
+
+          {hasSkills && (
+            <SkillsPreview resumeInfo={resumeInfo} />
+          )}
+        </>
+      )}
     </div>
-  )
+  );
 }
