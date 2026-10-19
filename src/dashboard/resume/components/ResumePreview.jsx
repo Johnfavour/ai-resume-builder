@@ -13,7 +13,7 @@ export default function ResumePreview() {
     const themeColor = resumeInfo?.themeColor || '#ff6340';
 
   return (
-    <div className='shadow-lg h-full p-14 border-t-[20px]'
+    <div className='shadow-lg h-full p-7 border-t-'
     style={{
         borderColor:themeColor
     }}
