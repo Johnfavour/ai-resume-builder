@@ -29,6 +29,8 @@
 
 import { GoogleGenAI } from '@google/genai';
 
+console.log('VITE_GOOGLE_AI_API_KEY:', import.meta.env.VITE_GOOGLE_AI_API_KEY);
+
 const ai = new GoogleGenAI({
   apiKey: import.meta.env.VITE_GOOGLE_AI_API_KEY,
 });
@@ -46,3 +48,5 @@ export const generateAIContent = async (prompt) => {
 
   return response.text;  
 };
+
+

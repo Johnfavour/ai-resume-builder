@@ -18,7 +18,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
+  // AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import {  Loader2Icon, MoreVertical } from "lucide-react";
 import { useState } from "react";
@@ -30,9 +30,9 @@ export default function ResumeCardItem({resume, refreshData}) {
   const [openAlert, setOpenAlert]=useState(false);
   const [loading, setLoading]= useState(false);
   
-  const onMenuClick=()=>{
+  // const onMenuClick=()=>{
 
-  }
+  // }
 
   const onDelete=()=>{
     setLoading(true);
@@ -48,16 +48,15 @@ export default function ResumeCardItem({resume, refreshData}) {
   }
 
   return (
-    <div className="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-gray-100">
-      <Link to={'/dashboard/resume/'+resume.documentId+"/edit"}>
+    <div className="h-65 overflow-hidden rounded-xl border border-gray-100 shadow-md transition-shadow hover:shadow-xl">
+      <Link to={'/dashboard/resume/' + resume.documentId + '/edit'}>
         <div
-          className="p-14 bg-linear-to-b from-pink-100 via-purple-200 to-blue-200 flex items-center justify-center
-          h-65 border-t-[8px] hover:scale-[1.02] transition-transform duration-200"
+          className="flex h-50 items-center justify-center
+          border-t-8 bg-linear-to-b from-pink-100 via-purple-200 to-blue-200
+          transition-transform duration-200 hover:scale-[1.02]"
           style={{ borderColor: themeColor }}
         >
-          <div className="flex items-center justify-center h-[180px]">
-            <img src="/cv.png" width={80} height={80} alt="resume"/>
-          </div>
+          <img src="/cv.png" width={80} height={80} alt="resume" />
         </div>
       </Link>
 

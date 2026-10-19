@@ -50,9 +50,9 @@ export default function AddResume() {
   return (
     <div>
       <div
-        className="p-14 py-24 border item-center flex cursor-pointer border-dashed 
-        justify-center bg-secondary rounded-lg h-65 hover:scale-105 transition-all hover:shadow-md
-        "
+        className="flex h-65 cursor-pointer items-center justify-center
+        rounded-lg border border-dashed border-gray-300 bg-secondary
+        transition-all hover:scale-105 hover:shadow-md"
         onClick={() => setOpenDialog(true)}
       >
         <PlusSquare className="mt-5" />
