@@ -48,51 +48,64 @@ export default function ViewResume() {
     <ResumeInfoContext.Provider value={{resumeInfo, setResumeInfo}}>
     <div id="no-print" >
       <Header/>
-      <div className="my-10 mx-10 md:mx-20 lg:mx-36">
+      <div className="my-10 mx-5 md:mx-20 lg:mx-36">
         <h2 className="text-center text-2xl font-medium">Congrats! Your Ultimate AI generated Resume is ready !</h2>
         <p className="text-center text-gray-400">Download and share your resume</p>
-        <div className="flex justify-between px-44 my-5">
-            <Button onClick={HandleDownload}>
-                <Download className="h-4 w-4"/>Download
+        <div className="my-5 flex flex-col items-stretch justify-center gap-3 px-0 sm:flex-row sm:items-center sm:justify-center sm:gap-5 md:px-10 lg:px-44">
+            <Button
+                onClick={HandleDownload}
+                className="w-full gap-2 sm:w-auto"
+            >
+                <Download className="h-4 w-4" />
+                Download
             </Button>
+
             <Popover>
                 <PopoverTrigger asChild>
-                    <Button className="flex gap-2">
-                        <Share2 className="h-4 w-4"/> Share
-                    </Button>
+                <Button className="w-full gap-2 sm:w-auto">
+                    <Share2 className="h-4 w-4" />
+                    Share
+                </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-fit p-3">
-                    <div className="flex gap-3 items-center">
-                        <FacebookShareButton url={shareUrl} quote={shareTitle}>
-                            <FaFacebook className="w-7 h-7 text-[#1877F2] hover:scale-110 transition-transform" />
-                        </FacebookShareButton>
 
-                        <WhatsappShareButton url={shareUrl} title={shareTitle}>
-                            <FaWhatsapp className="w-7 h-7 text-[#25D366] hover:scale-110 transition-transform" />
-                        </WhatsappShareButton>
+                <PopoverContent
+                align="center"
+                className="w-fit max-w-[calc(100vw-2rem)] p-3"
+                >
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                    <FacebookShareButton url={shareUrl} quote={shareTitle}>
+                    <FaFacebook className="h-7 w-7 text-[#1877F2] transition-transform hover:scale-110" />
+                    </FacebookShareButton>
 
-                        <LinkedinShareButton url={shareUrl} title={shareTitle}>
-                            <FaLinkedin className="w-7 h-7 text-[#0A66C2] hover:scale-110 transition-transform" />
-                        </LinkedinShareButton>
+                    <WhatsappShareButton url={shareUrl} title={shareTitle}>
+                    <FaWhatsapp className="h-7 w-7 text-[#25D366] transition-transform hover:scale-110" />
+                    </WhatsappShareButton>
 
-                        <XShareButton url={shareUrl} title={shareTitle}>
-                            <FaXTwitter className="w-7 h-7 text-black hover:scale-110 transition-transform" />
-                        </XShareButton>
+                    <LinkedinShareButton url={shareUrl} title={shareTitle}>
+                    <FaLinkedin className="h-7 w-7 text-[#0A66C2] transition-transform hover:scale-110" />
+                    </LinkedinShareButton>
 
-                        <button onClick={handleCopyLink} title="Copy link">
-                            <Link2 className="w-7 h-7 text-gray-500 hover:scale-110 transition-transform" />
-                        </button>
+                    <XShareButton url={shareUrl} title={shareTitle}>
+                    <FaXTwitter className="h-7 w-7 text-black transition-transform hover:scale-110" />
+                    </XShareButton>
 
-                        <a href={`mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(shareUrl)}`} title="Share via email">
-                            <Mail className="w-7 h-7 text-gray-500 hover:scale-110 transition-transform" />
-                        </a>
-                    </div>
+                    <button onClick={handleCopyLink} title="Copy link">
+                    <Link2 className="h-7 w-7 text-gray-500 transition-transform hover:scale-110" />
+                    </button>
+
+                    <a
+                    href={`mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(shareUrl)}`}
+                    title="Share via email"
+                    >
+                    <Mail className="h-7 w-7 text-gray-500 transition-transform hover:scale-110" />
+                    </a>
+                </div>
                 </PopoverContent>
             </Popover>
         </div>
         </div>
       </div>
-        <div id="print-area" className="my-10 mx-10 md:mx-20 lg:mx-36">
+        <div id="print-area" className="my-10 mx-5 md:mx-20 lg:mx-36">
             <ResumePreview/>
         </div>
     </ResumeInfoContext.Provider>
