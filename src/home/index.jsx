@@ -48,7 +48,7 @@ function Home() {
 
             <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#171827] sm:text-5xl md:text-6xl lg:text-[4.2rem]">
               Build a resume that
-              <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
+              <span className="block bg-linear-to-r from-violet-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
                 gets you noticed.
               </span>
             </h1>
@@ -315,13 +315,12 @@ function Home() {
 
             <div className="mt-8">
               {isLoaded ? (
-                <a
-                  href={ctaHref}
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#171827] transition hover:bg-violet-50 sm:w-auto"
+                <Link
+                  to={ctaHref}
+                  className="w-full rounded-xl bg-[#171827] px-7 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-[#171827]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-500/20 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 sm:w-auto"
                 >
                   {ctaLabel}
-                  <span className="ml-2">→</span>
-                </a>
+                </Link>
               ) : (
                 <span
                   className="inline-block h-[3.125rem] w-full max-w-[220px] animate-pulse rounded-xl bg-white/20"
