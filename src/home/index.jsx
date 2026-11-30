@@ -1,5 +1,6 @@
 import Header from '@/components/custom/Header'
 import { useUser } from '@clerk/clerk-react'
+import { Link } from 'react-router-dom'
 
 const steps = [
   {
@@ -62,11 +63,12 @@ function Home() {
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
               {isLoaded ? (
                 
-                  <a href={ctaHref}
-                  className="w-full rounded-xl bg-[#171827] px-7 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-[#171827]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-500/20 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 sm:w-auto"
-                >
-                  {ctaLabel}
-                </a>
+                <Link
+                    to={ctaHref}
+                    className="w-full rounded-xl bg-[#171827] px-7 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-[#171827]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-500/20 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 sm:w-auto"
+                  >
+                    {ctaLabel}
+                </Link>
               ) : (
                 <span
                   className="h-[3.125rem] w-full animate-pulse rounded-xl bg-gray-200 px-7 py-3.5 sm:w-48"
